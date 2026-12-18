@@ -1,4 +1,4 @@
-# Support Death Spiral: A Customer Support Simulation
+# Support Death Spiral: An Interactive Customer Support Simulation
 
 An educational simulator of a customer support department that is paid for out of revenue. If the business
 shrinks, support capacity falls faster than ticket volume, waits grow and customers leave. A large enough
