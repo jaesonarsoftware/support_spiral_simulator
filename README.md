@@ -1,0 +1,35 @@
+# Support Death Spiral: A Customer Support Simulation
+
+An educational simulator of a customer support department that is paid for out of revenue. If the business
+shrinks, support capacity falls faster than ticket volume, waits grow and customers leave. A large enough
+outage can tip a healthy-looking business into collapse.
+
+**Run it:** https://jaesonarsoftware.github.io/support_spiral_simulator/
+
+Everything runs in the browser from a single file, `support_spiral_sim.html`. Open it directly or through the
+link above. The page includes the model's variables and settings, a playable simulation with a chart, the model
+as an analog computer patch, and an option to run that patch as an electronic circuit in ngspice (downloaded
+from jsDelivr the first time, about 20 MB).
+
+This is a toy model with illustrative numbers, not a forecast.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `support_spiral_sim.html` | The simulator page, self-contained |
+| `index.html` | Redirects the site root to the simulator |
+| `support_spiral_model.txt` | Plain-text description of the model and its equations |
+| `images/` | Source images embedded in the page |
+| `models/` | Earlier toy ISP economics models (Python) |
+| `tools/katex/` | Regenerates the page's typeset formulas (`node build_math.js ../../support_spiral_sim.html`) |
+| `tools/layout/` | Regenerates the figure 4 circuit layout with ELK (`node layout_master.js ../../support_spiral_sim.html`) |
+
+Run `npm install` in each tools folder before using it.
+
+## License
+
+Apache License 2.0, see `LICENSE`. Sonar and the Sonar logo are trademarks of Sonar Software Inc and are not
+covered by the license. Third-party components keep their own licenses: KaTeX (MIT), the Inter font
+(SIL Open Font License 1.1), elkjs (EPL-2.0, used only to compute the layout) and the EEcircuit engine
+running ngspice (MIT, loaded at run time).
