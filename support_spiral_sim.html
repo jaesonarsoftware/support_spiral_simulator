@@ -641,7 +641,7 @@ footer .legal-link a { color: inherit; }
 </details>
 
 <details class="card" id="sec-analog">
-    <summary><h2>4. Analog simulator</h2><span class="sum-sub">Analog computers, and this simulator as an analog computer patch</span></summary>
+    <summary><h2>4. Analog simulator</h2><span class="sum-sub">Analog computers, and this simulator built as an analog computer circuit</span></summary>
     <div class="card-body">
     <details class="fig-box">
     <summary>The MONIAC, a water computer</summary>
@@ -702,17 +702,17 @@ footer .legal-link a { color: inherit; }
     </details>
 
     <details class="fig-box">
-    <summary>This simulator as an analog computer patch</summary>
+    <summary>This simulator as an analog computer circuit, sheet by sheet</summary>
     <figure class="fig">
         <div class="patch-grid"><div class="patch-panel patch-legend" id="patch-legend"></div></div>
         <div class="patch-grid" id="spiral-patch"></div>
         <div class="patch-check" id="patch-check" role="status"></div>
-        <details class="patch-source"><summary>Show the patch file these sheets are drawn from</summary><pre id="patch-source"></pre></details>
+        <details class="patch-source"><summary>Show the source file these sheets are drawn from</summary><pre id="patch-source"></pre></details>
         <figcaption>The three integrators hold
         the customers <span data-math="S"></span> and the staff <span data-math="H"></span> (first row) and the backlog
         <span data-math="B"></span> (second row, left). Each of the other sheets computes one of the values that section 2 calculates at each step.
-        A signal made on one sheet goes to the others through a tag with its name, as on a real patch panel where it would be
-        a cable. The sheets are drawn from the patch file above, and the page also runs that file; the line above it checks
+        A signal made on one sheet goes to the others through a tag with its name; on a real machine it would be a cable
+        plugged between two sockets. The sheets are drawn from the source file above, and the page also runs that file; the line above it checks
         that it reproduces the simulator with your current settings.<br><br>
         Three differences from the equations. Abandoned tickets are computed as <span data-math="rB"></span>, because the
         <span data-math="S"></span> in <span data-math="Rchurn"></span> cancels the one in <span data-math="BoverS"></span>,
@@ -728,7 +728,7 @@ footer .legal-link a { color: inherit; }
     </details>
 
     <details class="fig-box">
-    <summary>The whole patch as one circuit</summary>
+    <summary>The whole circuit on one sheet</summary>
     <figure class="fig">
         <div class="master-tools">
             <button type="button" id="master-fit" aria-pressed="false">Fit to width</button>
@@ -741,7 +741,7 @@ footer .legal-link a { color: inherit; }
     </details>
 
     <section class="fig-static" id="spice-fig">
-    <h3 class="fig-title">Running the patch as an electronic circuit</h3>
+    <h3 class="fig-title">Running the circuit in an electronic circuit simulator</h3>
     <figure class="fig">
         <div class="spice-tools">
             <button type="button" id="spice-run">Run the circuit</button>
@@ -761,7 +761,7 @@ footer .legal-link a { color: inherit; }
             <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" class="sw-ckt"/></svg>Circuit (ngspice)</span>
         </div>
         <div class="spice-plots" id="spice-plots">
-            <p class="spice-empty">Press <b>Run the circuit</b> to run the patch above in ngspice, a circuit simulator, using your
+            <p class="spice-empty">Press <b>Run the circuit</b> to run the circuit above in ngspice, a circuit simulator, using your
             current settings. The first run downloads the simulator, about 20&nbsp;MB, so it needs an internet connection.</p>
         </div>
         <div class="spice-summary" id="spice-summary" role="status"></div>
@@ -774,8 +774,8 @@ footer .legal-link a { color: inherit; }
         </details>
         <figcaption><details class="fig-notes">
         <summary>About this circuit</summary>
-        <div class="fig-notes-body">The patch above, run as an electronic circuit by ngspice, the open-source descendant of SPICE, the
-        Berkeley circuit simulator that LTspice is also based on. The patch is translated into a SPICE netlist block for block. Each
+        <div class="fig-notes-body">The circuit above, run by ngspice, the open-source descendant of SPICE, the
+        Berkeley circuit simulator that LTspice is also based on. The circuit is translated into a SPICE netlist block for block. Each
         coefficient, summer, multiplier, divider and limiter becomes a behavioural voltage source whose output voltage is its formula.
         Each integrator becomes a 1&nbsp;farad capacitor charged by a current equal to its input; since a capacitor's current is
         <i>I</i>&nbsp;=&nbsp;<i>C</i>&nbsp;d<i>V</i>/d<i>t</i>, its voltage rises at exactly that rate, which is how an
@@ -839,18 +839,18 @@ footer .legal-link a { color: inherit; }
         <li><div class="cite">Bush, V. (1931). "The Differential Analyzer: A New Machine for Solving Differential Equations." <i>Journal of the Franklin Institute</i> 212(4), 447&ndash;488.</div><div class="ref-note">The first large practical machine built on Kelvin's idea.</div></li>
         <li><div class="cite">Phillips, A. W. (1950). "Mechanical Models in Economic Dynamics." <i>Economica</i> 17(67), 283&ndash;305. <a href="https://doi.org/10.2307/2549721" target="_blank" rel="noopener">doi:10.2307/2549721</a></div><div class="ref-note">Phillips's own description of the MONIAC pictured in section 4.</div></li>
         <li><div class="cite">Bissell, C. (2007). "Historical Perspectives: The Moniac, a Hydromechanical Analog Computer of the 1950s." <i>IEEE Control Systems Magazine</i> 27(1). <a href="https://doi.org/10.1109/MCS.2007.284511" target="_blank" rel="noopener">doi:10.1109/MCS.2007.284511</a></div><div class="ref-note">A control engineer's account of the MONIAC: its tanks are integrators.</div></li>
-        <li><div class="cite">Morehouse, N. F., Strotz, R. H. &amp; Horwitz, S. J. (1950). "An Electro-Analog Method for Investigating Problems in Economic Dynamics: Inventory Oscillations." <i>Econometrica</i> 18(4), 313&ndash;328. <a href="https://econometricsociety.org/publications/econometrica/1950/10/01/electro-analog-method-investigating-problems-economic-dynamics" target="_blank" rel="noopener">Econometrica</a></div><div class="ref-note">A business model, inventory oscillations, solved on electronic analog hardware: the closest precedent for the patch in section 4.</div></li>
+        <li><div class="cite">Morehouse, N. F., Strotz, R. H. &amp; Horwitz, S. J. (1950). "An Electro-Analog Method for Investigating Problems in Economic Dynamics: Inventory Oscillations." <i>Econometrica</i> 18(4), 313&ndash;328. <a href="https://econometricsociety.org/publications/econometrica/1950/10/01/electro-analog-method-investigating-problems-economic-dynamics" target="_blank" rel="noopener">Econometrica</a></div><div class="ref-note">A business model, inventory oscillations, solved on electronic analog hardware: the closest precedent for the circuit in section 4.</div></li>
         <li><div class="cite">Strotz, R. H., McAnulty, J. C. &amp; Naines, J. B. (1953). "Goodwin's Nonlinear Theory of the Business Cycle: An Electro-Analog Solution." <i>Econometrica</i> 21(3), 390&ndash;411. <a href="https://www.econometricsociety.org/publications/econometrica/1953/07/01/goodwins-nonlinear-theory-business-cycle-electro-analog" target="_blank" rel="noopener">Econometrica</a></div><div class="ref-note">A nonlinear economic model, with limits much like our limiters, run on an analog computer.</div></li>
-        <li><div class="cite">Engel &amp; Kennedy (1965). <i>Modelling Dynamic Economic Problems on an Analog Computer.</i> <a href="https://www.analogmuseum.org/library/Modelling_Dynamic_Economic_Problems_on_an_Analog_Computer_1965.pdf" target="_blank" rel="noopener">PDF (Analog Museum)</a></div><div class="ref-note">A how-to for patching economic models, from the last years before digital tools took over.</div></li>
-        <li><div class="cite">Korn, G. A. &amp; Korn, T. M. (1956). <i>Electronic Analog Computers</i>, 2nd ed. McGraw-Hill.</div><div class="ref-note">The classic reference on summers, integrators, coefficient potentiometers, multipliers, dividers and diode function generators: the blocks in the patch in section 4.</div></li>
+        <li><div class="cite">Engel &amp; Kennedy (1965). <i>Modelling Dynamic Economic Problems on an Analog Computer.</i> <a href="https://www.analogmuseum.org/library/Modelling_Dynamic_Economic_Problems_on_an_Analog_Computer_1965.pdf" target="_blank" rel="noopener">PDF (Analog Museum)</a></div><div class="ref-note">A how-to for wiring economic models onto an analog computer, from the last years before digital tools took over.</div></li>
+        <li><div class="cite">Korn, G. A. &amp; Korn, T. M. (1956). <i>Electronic Analog Computers</i>, 2nd ed. McGraw-Hill.</div><div class="ref-note">The classic reference on summers, integrators, coefficient potentiometers, multipliers, dividers and diode function generators: the blocks in the circuit in section 4.</div></li>
         <li><div class="cite">Ulmann, B. (2022). <i>Analog Computing</i>, 2nd ed. De Gruyter.</div><div class="ref-note">The history of analog computing.</div></li>
-        <li><div class="cite">Ulmann, B. (2020). <i>Analog and Hybrid Computer Programming.</i> De Gruyter.</div><div class="ref-note">A modern guide to patching problems, including scaling into machine units and sign inversion, the steps our idealized patch skips.</div></li>
+        <li><div class="cite">Ulmann, B. (2020). <i>Analog and Hybrid Computer Programming.</i> De Gruyter.</div><div class="ref-note">A modern guide to setting up problems on an analog computer, including scaling into machine units and sign inversion, the steps our idealized circuit skips.</div></li>
     </ol>
     <h3>Tools and images used on this page</h3>
     <ol class="refs">
         <li><div class="cite">Schulze, C. D., Sp&ouml;nemann, M. &amp; von Hanxleden, R. (2014). "Drawing Layered Graphs with Port Constraints." <i>Journal of Visual Languages and Computing</i> 25(2). <a href="https://doi.org/10.1016/j.jvlc.2013.11.005" target="_blank" rel="noopener">doi:10.1016/j.jvlc.2013.11.005</a></div><div class="ref-note">The layout algorithm in ELK, which placed and wired the components of the whole-circuit diagram in section 4 (<a href="https://github.com/kieler/elkjs" target="_blank" rel="noopener">elkjs</a>).</div></li>
         <li><div class="cite">Nagel, L. W. (1975). <i>SPICE2: A Computer Program to Simulate Semiconductor Circuits.</i> Memorandum ERL-M520, University of California, Berkeley.</div><div class="ref-note">The original SPICE, ancestor of both ngspice and LTspice.</div></li>
-        <li><div class="cite"><a href="https://ngspice.sourceforge.io" target="_blank" rel="noopener">ngspice</a>, the open-source SPICE simulator, running in the page through <a href="https://github.com/eelab-dev/EEcircuit" target="_blank" rel="noopener">EEcircuit</a> (Danial Chitnis, University of Edinburgh).</div><div class="ref-note">Runs the patch as a circuit in section 4.</div></li>
+        <li><div class="cite"><a href="https://ngspice.sourceforge.io" target="_blank" rel="noopener">ngspice</a>, the open-source SPICE simulator, running in the page through <a href="https://github.com/eelab-dev/EEcircuit" target="_blank" rel="noopener">EEcircuit</a> (Danial Chitnis, University of Edinburgh).</div><div class="ref-note">Runs the circuit in section 4 as an electronic circuit.</div></li>
         <li><div class="cite"><a href="https://katex.org" target="_blank" rel="noopener">KaTeX</a></div><div class="ref-note">Typesets the formulas, as MathML generated when the page is built.</div></li>
         <li><div class="cite">Photographs: <a href="https://commons.wikimedia.org/wiki/File:Phillips_and_MONIAC_LSE.jpg" target="_blank" rel="noopener">Phillips with the MONIAC</a> (LSE Library, no known copyright restrictions) and <a href="https://commons.wikimedia.org/wiki/File:MONIAC.jpg" target="_blank" rel="noopener">MONIAC</a> (Kaihsu Tai, public domain), via Wikimedia Commons.</div></li>
     </ol>
@@ -1238,7 +1238,7 @@ const MASTER_LAYOUT = {"width":2163,"height":446,"blocks":{"S":[502,291],"hgap":
 //   mark=        late | never | guard: a limiter that does not shape the tipping point (drawn dashed)
 // ---------------------------------------------------------------------------
 const SPIRAL_PATCH = `
-# Support death spiral: analog computer patch.
+# Support death spiral: analog computer circuit.
 # Idealized blocks: summers and integrators do not invert sign, and values are in model units
 # (a real machine works in +/-10 V machine units, with every summer and integrator inverting).
 # Sheets are listed in pairs of similar height, which the page lays out side by side.
@@ -1372,7 +1372,7 @@ function runPatch(patch, p, start, stop) {
     let pending = list.filter(b => !done.has(b.name));
     while (pending.length) {
         const ready = pending.filter(b => b.inputs.every(i => done.has(i.from)));
-        if (!ready.length) throw new Error('Algebraic loop in patch: ' + pending.map(b => b.name).join(', '));
+        if (!ready.length) throw new Error('Algebraic loop in the circuit: ' + pending.map(b => b.name).join(', '));
         for (const b of ready) { order.push(b); done.add(b.name); }
         pending = pending.filter(b => !done.has(b.name));
     }
@@ -1644,7 +1644,7 @@ function renderPanel(panel, blocks) {
     const y0 = Math.floor(minY - pad);
     const h = Math.ceil(maxY + pad - y0);
     const body = `<path class="pw" d="${wires.join(' ')}"/>` + svg.join('');
-    return `<svg class="patch-svg" viewBox="${x0} ${y0} ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(panel.title)} patch">${body}</svg>`;
+    return `<svg class="patch-svg" viewBox="${x0} ${y0} ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(panel.title)} sheet">${body}</svg>`;
 }
 
 function htmlSymbol(text) {
@@ -1720,7 +1720,7 @@ function renderMaster() {
     }
     Object.assign(PG, saved);
     return `<svg class="patch-svg master-svg" viewBox="0 0 ${L.width} ${L.height}" width="${L.width}" height="${L.height}" role="img"
-        aria-label="The whole support spiral patch as one circuit">${out.join('')}</svg>`;
+        aria-label="The whole support spiral circuit on one sheet">${out.join('')}</svg>`;
 }
 
 function setupMaster() {
@@ -1842,7 +1842,7 @@ function updatePatchCheck() {
     const r = app.run;
     let out;
     try { out = runPatch(spiralPatch, app.params, r.start, r.stop); }
-    catch (e) { el.className = 'patch-check bad'; el.textContent = `The patch could not run: ${e.message}`; return; }
+    catch (e) { el.className = 'patch-check bad'; el.textContent = `The circuit could not run: ${e.message}`; return; }
     let alive = 0;
     let all = 0;
     for (const key of ['S', 'H', 'B']) {
@@ -1860,8 +1860,8 @@ function updatePatchCheck() {
     const okRun = alive < 1e-6;
     el.className = `patch-check ${okRun ? 'ok' : 'bad'}`;
     el.innerHTML = (okRun
-        ? `✓ Running this patch with your current settings reproduces the simulator: the largest relative difference in ${math(TEX`S`)}, ${math(TEX`H`)} and ${math(TEX`B`)} is ${fmtE(alive)}, which is rounding.`
-        : `✗ The patch and the equations disagree with your current settings (relative difference ${fmtE(alive)}).`)
+        ? `✓ Running this circuit with your current settings reproduces the simulator: the largest relative difference in ${math(TEX`S`)}, ${math(TEX`H`)} and ${math(TEX`B`)} is ${fmtE(alive)}, which is rounding.`
+        : `✗ The circuit and the equations disagree with your current settings (relative difference ${fmtE(alive)}).`)
         + (all > 1e-6 && okRun ? ' After a collapse, with a customer or two left, the signups cutoff switches on and off at every step, and that magnifies rounding differences to a fraction of a customer.' : '');
 }
 
@@ -1900,8 +1900,8 @@ function patchToSpice(patch, p, start, stop, opts = {}) {
     const span = stop - start;
     const tmax = opts.tmax || 0.05;
     const lines = [
-        'Support death spiral: analog computer patch',
-        `* Generated from the page's patch file. Time: months since month ${num(start)}.`,
+        'Support death spiral: analog computer circuit',
+        `* Generated from the page's circuit file. Time: months since month ${num(start)}.`,
         '* Integrators are 1 F capacitors charged by a current equal to their input (dV/dt = I/C).',
         ...(tol ? [`* Component tolerance: every coefficient off by a random amount up to ${num(tol * 100)}%.`] : []),
     ];

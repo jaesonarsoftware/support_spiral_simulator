@@ -8,7 +8,7 @@ outage can tip a healthy-looking business into collapse.
 
 Everything runs in the browser from a single file, `support_spiral_sim.html`. Open it directly or through the
 link above. The page includes the model's variables and settings, a playable simulation with a chart, the model
-as an analog computer patch, and an option to run that patch as an electronic circuit in ngspice (downloaded
+as an analog computer circuit, and an option to run that circuit in ngspice, an electronic circuit simulator (downloaded
 from jsDelivr the first time, about 20 MB).
 
 This is a toy model with illustrative numbers, not a forecast.
@@ -23,7 +23,7 @@ This is a toy model with illustrative numbers, not a forecast.
 | `images/` | Source images embedded in the page |
 | `models/` | Earlier toy ISP economics models (Python) |
 | `tools/katex/` | Regenerates the page's typeset formulas (`node build_math.js ../../support_spiral_sim.html`) |
-| `tools/layout/` | Regenerates the figure 4 circuit layout with ELK (`node layout_master.js ../../support_spiral_sim.html`) |
+| `tools/layout/` | Regenerates the layout of the whole-circuit diagram with ELK (`node layout_master.js ../../support_spiral_sim.html`) |
 
 Run `npm install` in each tools folder before using it.
 
