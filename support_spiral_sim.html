@@ -185,6 +185,8 @@ details.fig-box > summary:hover { background: rgba(0, 0, 0, 0.03); }
 .spice-tools button:disabled, .spice-net-tools button:disabled { opacity: 0.45; cursor: default; }
 .fig figcaption a { color: var(--accent); }
 .spice-status.bad { color: var(--critical); }
+.spice-status.stale { color: var(--text-primary); font-weight: 600; }
+.spice-summary.stale, .spice-plots.stale { opacity: 0.5; }
 .spice-legend { display: flex; gap: 18px; font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; }
 .spice-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .spice-legend[hidden] { display: none; }
@@ -350,6 +352,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 #run-status { font-size: 13px; transition: opacity 0.6s; }
 #run-status.ok { color: var(--good); }
 #run-status.bad { color: var(--critical); font-weight: 600; }
+#run-status.pending { color: var(--text-primary); font-weight: 600; }
+.vcr .range button.restart { font-size: 14px; padding: 4px 12px; margin-left: 6px; }
+.vcr .range button.restart.pending { background: var(--accent); border-color: var(--accent); color: #fff; }
+.params-pending { font-size: 13px; font-weight: 600; color: var(--text-primary); }
 #run-status.fade { opacity: 0; }
 input.changed { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
 
@@ -518,8 +524,8 @@ footer .legal-link a { color: inherit; }
 <details class="card" id="params-card">
     <summary><h2>1. Fixed settings</h2><span class="sum-sub">Every constant in the model, editable</span></summary>
     <div class="card-body">
-    <p class="sub">Change any value and the whole run is recalculated immediately, from the start month, as if the new
-    value had always applied. You don't need to rewind: the playhead stays where it is and now shows the new run.
+    <p class="sub">Changes take effect when you press <b>Restart</b> in the Simulator (section 3), which runs the whole
+    simulation again from the start month with the new values. Until then the chart keeps showing the last run.
     Settings that differ from their defaults have a blue edge. Click a group to open it; a closed group shows how many of
     its settings are changed.</p>
     <table>
@@ -530,6 +536,7 @@ footer .legal-link a { color: inherit; }
         <button type="button" id="groups-toggle">Expand all groups</button>
         <button type="button" id="reset-params">Reset to defaults</button>
         <span class="error" id="param-error" role="status"></span>
+        <span class="params-pending" id="params-pending" role="status"></span>
     </div>
     </div>
 </details>
@@ -570,7 +577,7 @@ footer .legal-link a { color: inherit; }
 <details class="card" id="sec-simulator">
     <summary><h2>3. Simulator</h2><span class="sum-sub">Playback controls, chart and current values</span></summary>
     <div class="card-body">
-    <p class="sub">Set the start and stop month, then play. Fast forward and rewind speed up with each press.
+    <p class="sub">Set the start and stop month and press <b>Restart</b> to apply them and any changed settings, then play. Fast forward and rewind speed up with each press.
     Keyboard: <kbd>Space</kbd> play/pause, <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> step one month,
     <kbd>Home</kbd>/<kbd>End</kbd> jump to start/end.</p>
 
@@ -580,6 +587,7 @@ footer .legal-link a { color: inherit; }
             <input type="number" id="t-start" value="0" step="1">
             <label for="t-stop">Stop month</label>
             <input type="number" id="t-stop" value="120" step="1">
+            <button type="button" id="btn-restart" class="restart" title="Run the simulation again from the start month">&#x21BB; Restart</button>
         </div>
         <div class="buttons" role="group" aria-label="Playback controls">
             <button type="button" id="btn-start" title="Jump to start (Home)" aria-label="Jump to start">&#x23EE;</button>
@@ -1997,11 +2005,14 @@ async function runSpice() {
         spice.busy = false;
     }
 }
-// Settings changed: re-run the circuit if it has been run before.
+// The simulator was restarted with new settings: the circuit run is now out of date until Run is pressed.
 function spiceRunChanged() {
-    if (!spice.result && !spice.busy) return;
-    clearTimeout(spice.timer);
-    spice.timer = setTimeout(runSpice, 250);
+    if (spice.result && !spice.busy) markSpiceStale('The simulator has new settings since this circuit run. Press Run again to update it.');
+}
+function markSpiceStale(text) {
+    setSpiceStatus('stale', text);
+    document.getElementById('spice-summary').classList.add('stale');
+    document.getElementById('spice-plots').classList.add('stale');
 }
 function interpAt(ts, vs, t) {
     let lo = 0;
@@ -2132,12 +2143,14 @@ function drawSpice() {
     document.getElementById('spice-run').textContent = 'Run again';
     document.getElementById('spice-redraw').disabled = !tol;
     setSpiceStatus('done', `${fmt0.format(ts.length)} time points in ${ms < 1000 ? fmt0.format(ms) + ' ms' : fmt1.format(ms / 1000) + ' s'}`);
+    document.getElementById('spice-plots').classList.remove('stale');
+    if (r !== app.run) markSpiceStale('The simulator was restarted during this circuit run. Press Run again to update it.');
 }
 function wireSpice() {
     document.getElementById('spice-run').addEventListener('click', runSpice);
     document.getElementById('spice-tol').addEventListener('change', e => {
         document.getElementById('spice-redraw').disabled = !+e.target.value;
-        if (spice.result) runSpice();
+        if (spice.result && !spice.busy) markSpiceStale('Tolerance changed. Press Run again to use it.');
     });
     document.getElementById('spice-redraw').addEventListener('click', () => { spice.seed++; runSpice(); });
     document.getElementById('spice-copy').addEventListener('click', async e => {
@@ -2432,20 +2445,19 @@ function recompute() {
         ? `Not a valid value: ${bad.join(', ')}. Keeping the last valid run.` : '';
     if (bad.length) {
         setRunStatus('bad', `Not applied: ${bad.join(', ')} is not valid. The chart still shows the last valid run.`);
-        return;
+        return false;
     }
     if (!range) {
         setRunStatus('bad', 'Not applied: the stop month must be after the start month.');
-        return;
+        return false;
     }
     const steps = (range.e - range.s) / p.dt;
     if (steps > 2_000_000) {
         const msg = 'That range and step size would need more than 2 million steps. Increase dt or shorten the run.';
         document.getElementById('param-error').textContent = msg;
         setRunStatus('bad', `Not applied: ${msg}`);
-        return;
+        return false;
     }
-    const firstRun = app.run === null;
     app.params = p;
     app.start = range.s;
     app.stop = range.e;
@@ -2456,15 +2468,37 @@ function recompute() {
     document.getElementById('clock-range').textContent = `of ${fmt0.format(app.start)}–${fmt0.format(app.stop)}`;
     updateThresholds();
     render();
-    if (!firstRun) {
-        const changed = document.querySelectorAll('#params-body input.changed').length;
-        setRunStatus('ok', `✓ Recalculated: the whole run from month ${fmt0.format(app.start)} uses your settings`
-            + ` (${changed === 0 ? 'all defaults' : `${changed} changed from default`}). Still at month ${fmt1.format(app.t)}.`);
-    }
+    return true;
 }
 
+// Edits do not re-run anything: they are checked and flagged, and Restart applies them.
+function setPending(on) {
+    app.pending = on;
+    document.getElementById('btn-restart').classList.toggle('pending', on);
+    document.getElementById('params-pending').textContent = on
+        ? 'Not applied yet. Press Restart in the Simulator (section 3) to run with these settings.' : '';
+}
+function markPending() {
+    const { bad } = readParams();
+    const range = readRange();
+    document.getElementById('param-error').textContent = bad.length ? `Not a valid value: ${bad.join(', ')}.` : '';
+    setPending(true);
+    if (bad.length) setRunStatus('bad', `${bad.join(', ')} is not valid. Fix it, then press Restart. The chart still shows the last run.`);
+    else if (!range) setRunStatus('bad', 'The stop month must be after the start month. Fix it, then press Restart.');
+    else setRunStatus('pending', 'Settings changed. Press Restart to run the simulation again with them; the chart still shows the last run.');
+}
 function onParamsChanged() {
-    recompute();
+    markPending();
+}
+function restart() {
+    stopPlayback();
+    if (!recompute()) return;
+    setPending(false);
+    app.t = app.start;
+    render();
+    const changed = document.querySelectorAll('#params-body input.changed').length;
+    setRunStatus('ok', `✓ Restarted from month ${fmt0.format(app.start)} with your settings`
+        + ` (${changed === 0 ? 'all defaults' : `${changed} changed from default`}).`);
 }
 
 function updateThresholds() {
@@ -2568,8 +2602,9 @@ function wirePlayback() {
         stopPlayback();
         seek(app.start + (app.stop - app.start) * Number(e.target.value) / 1000);
     });
-    document.getElementById('t-start').addEventListener('input', recompute);
-    document.getElementById('t-stop').addEventListener('input', recompute);
+    document.getElementById('t-start').addEventListener('input', markPending);
+    document.getElementById('t-stop').addEventListener('input', markPending);
+    document.getElementById('btn-restart').addEventListener('click', restart);
 
     document.addEventListener('keydown', e => {
         if (e.target instanceof HTMLInputElement && e.target.type === 'number') return;
@@ -2910,7 +2945,7 @@ document.getElementById('reset-params').addEventListener('click', () => {
     for (const it of PARAMS) {
         document.getElementById(`p-${it.key}`).value = it.value === null ? '' : it.value;
     }
-    recompute();
+    markPending();
 });
 buildParamTable();
 buildVarTables();
