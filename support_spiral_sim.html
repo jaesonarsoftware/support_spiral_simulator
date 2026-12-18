@@ -136,6 +136,8 @@ details.fig-box > summary::before { content: '▸'; color: var(--text-secondary)
 details.fig-box[open] > summary::before { content: '▾'; }
 details.fig-box > summary:hover { background: rgba(0, 0, 0, 0.03); }
 .fig-static { border-top: 1px solid var(--border); padding-top: 2px; }
+.fig-notes > summary { cursor: pointer; font-size: 13px; color: var(--text-secondary); }
+.fig-notes-body { margin-top: 6px; }
 .fig-static > .fig-title { font-size: 16px; font-weight: 600; margin: 0; padding: 10px 4px 10px 4px; }
 .wave-wrap { position: relative; display: inline-block; margin-top: 12px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; }
 .wave-wrap svg { display: block; }
@@ -754,7 +756,9 @@ footer .legal-link a { color: inherit; }
             <a href="https://eecircuit.com" target="_blank" rel="noopener">EEcircuit</a> to run it yourself.</span></div>
             <pre id="spice-netlist">Generated on the first run.</pre>
         </details>
-        <figcaption>The patch above, run as an electronic circuit by ngspice, the open-source descendant of SPICE, the
+        <figcaption><details class="fig-notes">
+        <summary>About this circuit</summary>
+        <div class="fig-notes-body">The patch above, run as an electronic circuit by ngspice, the open-source descendant of SPICE, the
         Berkeley circuit simulator that LTspice is also based on. The patch is translated into a SPICE netlist block for block. Each
         coefficient, summer, multiplier, divider and limiter becomes a behavioural voltage source whose output voltage is its formula.
         Each integrator becomes a 1&nbsp;farad capacitor charged by a current equal to its input; since a capacitor's current is
@@ -770,7 +774,8 @@ footer .legal-link a { color: inherit; }
         The circuit is still idealised: real machines scale every value into &plusmn;10 volts, invert the sign at each summer and
         integrator, and add amplifier drift and noise. ngspice runs in this page as WebAssembly, using the
         <a href="https://github.com/eelab-dev/EEcircuit" target="_blank" rel="noopener">EEcircuit</a> engine by Danial Chitnis
-        (University of Edinburgh, MIT licence), loaded from jsDelivr on the first run.</figcaption>
+        (University of Edinburgh, MIT licence), loaded from jsDelivr on the first run.</div>
+        </details></figcaption>
     </figure>
     </section>
     </div>
