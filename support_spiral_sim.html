@@ -553,10 +553,13 @@ footer .legal-link a { color: inherit; }
 </details>
 
 <details class="card" id="sec-variables">
-    <summary><h2>2. Simulation variables</h2></summary>
+    <summary><h2>2. Simulation description</h2></summary>
     <div class="card-body">
-    <p class="sub">Three quantities are integrated over time. Everything else is recalculated from them at every step.
-    Each formula has an expanded form written using only the integrated variables and the settings.</p>
+    <p class="sub">This simulation models the interactions between the size of your support staff (<i>H</i>), the size of your
+    support ticket backlog (<i>B</i>), support wait times (<i>W</i>) and the size of your customer base (<i>S</i>). A major
+    outage event is simulated as a sudden influx of new tickets. A seemingly healthy business can enter a death spiral if
+    this outage causes wait times to drive away customers faster than you can grow or lower wait times. The description
+    below gives a detailed formulation of the simulation, its dynamics and its parameters.</p>
     <div class="toolbar" style="margin-top:0"><button type="button" id="expand-all">Expand all formulas</button></div>
     <h3>Integrated (they change by accumulating their rate of change)</h3>
     <table>
