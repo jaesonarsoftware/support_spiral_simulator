@@ -33,3 +33,8 @@ Apache License 2.0, see `LICENSE`. Sonar and the Sonar logo are trademarks of So
 covered by the license. Third-party components keep their own licenses: KaTeX (MIT), the Inter font
 (SIL Open Font License 1.1), elkjs (EPL-2.0, used only to compute the layout) and the EEcircuit engine
 running ngspice (MIT, loaded at run time).
+
+Images embedded in the page also keep their own licenses: the two MONIAC photographs from Wikimedia Commons
+(LSE Library, no known copyright restrictions; Kaihsu Tai, public domain) and the ideal op-amp integrator diagram
+([Integrator_circuit.png](https://commons.wikimedia.org/wiki/File:Integrator_circuit.png) by Rutujadeshpande,
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)).
