@@ -429,7 +429,7 @@ footer .legal-link a { color: inherit; }
         <span class="hero-icon" style="--ring: var(--series-4)"><span class="emoji">&#x23F3;</span><span class="cap">Wait time</span></span>
     </div>
     </div>
-    <p>This page simulates a support death spiral, a feedback loop that can push a healthy company into decline. The company
+    <p>This page simulates a support death spiral, a feedback loop that can push a healthy company into decline due to a major outage event such as a storm. The company
     pays for its support team out of revenue, so when it loses customers it can afford fewer support staff. With fewer staff,
     tickets wait longer, customers chase them, and some give up and leave. That cuts revenue again, and the support team
     shrinks further. One large outage, which floods support with tickets all at once, can be enough to start the loop.
@@ -1064,7 +1064,7 @@ const PARAM_GROUPS = [
         { key: 'wCap', sym: TEX`W_{\text{cap}}`, name: 'Churn wait-time cap', value: 3, step: 0.5, min: 0, unit: 'months',
             desc: 'Waits longer than this add no further churn.' },
     ] },
-    { group: 'The shock', items: [
+    { group: 'The storm', items: [
         { key: 'shockShare', sym: TEX`p_{\text{burst}}`, name: 'Outage size', value: 25, step: 1, min: 0, max: 100, scale: 0.01, unit: '% of customers',
             desc: TXT`Share of the customers without an open ticket who open one at once (an outage, a buggy release, a storm). The backlog jumps by \(p_{\text{burst}}\,(S - B)\).` },
         { key: 'shockT', sym: TEX`t_{\text{burst}}`, name: 'Outage time', value: 24, step: 1, unit: 'month',
